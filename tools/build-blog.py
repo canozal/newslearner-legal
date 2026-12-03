@@ -70,9 +70,25 @@ def fetch(url):
 def get_articles():
     js = fetch(f"{API}/api/embed/{TOKEN}?theme=dark").decode("utf-8")
     m = re.search(r"var SORO_ARTICLES = (\[.*?\]);\n", js, re.S)
-    if not m:
-        raise SystemExit("SORO_ARTICLES embed script'inde bulunamadı")
-    articles = json.loads(m.group(1))
+    if m:
+        # Eski format: tüm yazılar tek dizide
+        articles = json.loads(m.group(1))
+    else:
+        # Yeni format (Aralık 2026): ilk sayfa gömülü, kalanlar /articles?page=N
+        m = re.search(r"var SORO_FIRST_PAGE = (\{.*?\});\n", js, re.S)
+        if not m:
+            raise SystemExit("SORO_ARTICLES / SORO_FIRST_PAGE embed script'inde bulunamadı")
+        first = json.loads(m.group(1))
+        total = int(first.get("totalPages") or 1)
+        if not 1 <= total <= 100:
+            raise SystemExit(f"Beklenmedik totalPages, build durduruldu: {total!r}")
+        articles = list(first["articles"])
+        for n in range(2, total + 1):
+            page = json.loads(fetch(f"{API}/api/embed/{TOKEN}/articles?page={n}"))
+            articles.extend(page["articles"])
+        # Sayfalar arası kayma (çekim sırasında yeni yazı gelirse) tekrar üretmesin
+        seen = set()
+        articles = [a for a in articles if not (a["id"] in seen or seen.add(a["id"]))]
     for a in articles:
         # slug dosya yolu kurmakta kullanılıyor — dış veriyi doğrulamadan kullanma
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,120}", a.get("slug") or ""):
