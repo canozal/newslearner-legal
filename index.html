@@ -327,11 +327,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
 .tscreen .demo-note{color:#8A8FA0}
 .tscreen .savecard{background:#fff;box-shadow:0 18px 40px rgba(11,27,59,.22)}
 .tscreen .pop{color:#047857}
-.demo-cta{margin-top:14px;padding:12px;border:1px solid #ced8f5;border-radius:12px;background:#eef3ff;color:#17284c}
-.demo-cta[hidden]{display:none}
-.demo-cta p{font-size:.87rem;font-weight:800}
-.demo-stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.demo-stores a{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border:1px solid #bdc9ec;border-radius:8px;background:#fff;color:#163c9a;font-size:.8rem;font-weight:800}
+.demo-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;margin-top:4px}
+.demo-cta[hidden],.demo-note[hidden]{display:none}
+.demo-cta p{color:#5C6478;font-size:.82rem;font-weight:600}
+.demo-stores{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px}
+.demo-stores a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#1847b5;font-size:.8rem;font-weight:800;white-space:nowrap}
 .demo-stores a:hover{text-decoration:underline}
 
 /* ---- hero demo: mobil düzen ---- */
@@ -457,10 +457,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
         <span class="demo-note" id="demoNote">…while you read</span>
       </div>
       <div class="demo-cta" id="demoCta" hidden>
-        <p>Keep learning with today’s news</p>
+        <p>Keep reading in the app</p>
         <div class="demo-stores">
-          <a data-store="app_store" href="https://apps.apple.com/us/app/newslearner-learn-languages/id6757966210" target="_blank" rel="noopener">App Store</a>
-          <a data-store="google_play" href="https://play.google.com/store/apps/details?id=com.learn.languages.newslearner&amp;referrer=utm_source%3Dnewslearner.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhomepage_demo" target="_blank" rel="noopener">Google Play</a>
+          <a data-store="app_store" href="https://apps.apple.com/us/app/newslearner-learn-languages/id6757966210" target="_blank" rel="noopener">App Store <span aria-hidden="true">↗</span></a>
+          <a data-store="google_play" href="https://play.google.com/store/apps/details?id=com.learn.languages.newslearner&amp;referrer=utm_source%3Dnewslearner.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhomepage_demo" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       </div>
@@ -719,7 +719,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
   };
   var LVN={A1:'Beginner',B1:'Intermediate',C1:'Advanced'};
   var art=document.getElementById('article'), cnt=document.getElementById('cnt');
-  var hint=document.getElementById('demoHint'), note=document.getElementById('demoNote');
+  var note=document.getElementById('demoNote');
   var demo=document.getElementById('demo'), srcEl=document.getElementById('demoSrc');
   var card=document.getElementById('saveCard'), lvNote=document.getElementById('lvNote');
   var demoCta=document.getElementById('demoCta');
@@ -793,14 +793,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
     if(!pend) return;
     var key=cur+':'+pend;
     if(!saved[key]){ saved[key]=1; count++; cnt.textContent=count;
-      if(count===1) demoCta.hidden=false;
+      if(count===1){ demoCta.hidden=false; note.hidden=true; }
       var lbl=document.getElementById('cntLbl');
       if(lbl) lbl.textContent = count===1 ? 'word saved' : 'words saved'; }
     var el=wordButton(pend);
     if(el){ el.classList.add('saved'); el.classList.remove('cue'); pop(el); }
     closeCard(true);
-    if(count===1){ hint.textContent='Word saved'; note.textContent='saved with its sentence'; }
-    if(count>=3){ hint.textContent='Keep exploring'; note.textContent='yours to review later'; }
   });
   function trackDemoStore(e){
     /* Keep demo clicks distinct from hero/footer and do not include words or identifiers. */
