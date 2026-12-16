@@ -87,7 +87,14 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
 .navlinks{margin-left:auto;display:flex;gap:30px;align-items:center}
 .navlinks a{color:var(--peri);font-weight:600;font-size:.92rem;transition:color .2s}
 .navlinks a:hover{color:var(--cream)}
-@media(max-width:720px){.navlinks a:not(.btn){display:none}.navlinks{margin-left:auto}}
+@media(max-width:720px){
+  nav .wrap{gap:8px;padding-inline:clamp(12px,4vw,24px)}
+  .navlinks{gap:clamp(8px,3vw,18px)}
+  .navlinks a:not(.btn):not(.nav-blog){display:none}
+  .navlinks .nav-blog{display:inline-flex;align-items:center;min-height:44px}
+  .navlinks .btn{min-height:44px;padding:9px 12px;white-space:nowrap}
+}
+@media(max-width:360px){nav .brand{gap:7px;font-size:1rem}nav .brand img{width:28px;height:28px}}
 .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;border-radius:999px;
   padding:11px 20px;font-size:.92rem;transition:transform .2s,box-shadow .2s,background .2s}
 .btn-primary{background:var(--blue-deep);color:#fff;box-shadow:0 6px 22px rgba(58,94,222,.4)}
@@ -132,6 +139,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
 .w{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .18s,color .18s;-webkit-tap-highlight-color:transparent}
 .w.cue{box-shadow:inset 0 -2px 0 rgba(91,123,240,.5)}
 .w:hover{background:rgba(91,123,240,.22)}
+.w:focus-visible,.demo-stores a:focus-visible{outline:2px solid #1847b5;outline-offset:3px}
 .w.saved{background:rgba(16,185,129,.24);color:#7ff0c0;box-shadow:none;text-shadow:0 0 .4px currentColor}
 .demo-foot{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
 .counter{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem}
@@ -319,6 +327,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
 .tscreen .demo-note{color:#8A8FA0}
 .tscreen .savecard{background:#fff;box-shadow:0 18px 40px rgba(11,27,59,.22)}
 .tscreen .pop{color:#047857}
+.demo-cta{margin-top:14px;padding:12px;border:1px solid #ced8f5;border-radius:12px;background:#eef3ff;color:#17284c}
+.demo-cta[hidden]{display:none}
+.demo-cta p{font-size:.87rem;font-weight:800}
+.demo-stores{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.demo-stores a{display:inline-flex;align-items:center;min-height:44px;padding:6px 11px;border:1px solid #bdc9ec;border-radius:8px;background:#fff;color:#163c9a;font-size:.8rem;font-weight:800}
+.demo-stores a:hover{text-decoration:underline}
 
 /* ---- hero demo: mobil düzen ---- */
 @media(max-width:720px){
@@ -348,6 +362,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
   .demo-src{gap:7px;font-size:.74rem;min-width:0;flex:1 1 auto;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .demo-src .badge{flex:0 0 auto}
+  #demoSrc{min-width:0;overflow:hidden;text-overflow:ellipsis}
   .demo-cat{display:none}
   .demo-hint{flex:0 0 auto;font-size:.72rem;white-space:nowrap}
   .savecard{position:absolute;inset:10px;margin-top:0;overflow-y:auto}
@@ -370,7 +385,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
       <a href="#how">How it works</a>
       <a href="#inside">Inside the app</a>
       <a href="#faq">FAQ</a>
-      <a href="/blog/">Blog</a>
+      <a class="nav-blog" href="/blog/">Blog</a>
       <a class="btn btn-primary" href="#get">Get the app</a>
     </div>
   </div>
@@ -382,7 +397,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
     <div class="reveal in">
       <span class="eyebrow">Real news · Seven languages</span>
       <h1><span class="l1">Read the news.</span><br><span class="l2">Learn the language<span class="dot">.</span></span></h1>
-      <p class="lede">NewsLearner turns real, up-to-the-minute articles into your lessons. Tap any word to save it, let AI match every story to your level, and review until it sticks.</p>
+      <p class="lede">Real news at your level, from A1 to C1. Tap any word to translate and save it in context.</p>
       <div class="cta-row">
         <a class="appbadge" href="https://apps.apple.com/us/app/newslearner-learn-languages/id6757966210" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="#0b0f24"><path d="M17.05 12.54c-.02-2.06 1.68-3.05 1.76-3.1-0.96-1.4-2.45-1.6-2.98-1.62-1.27-.13-2.48.75-3.12.75-.65 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.38 2.05-1.44 2.5-.37 6.2 1.03 8.23.69.99 1.5 2.1 2.57 2.06 1.03-.04 1.42-.66 2.67-.66 1.24 0 1.6.66 2.69.64 1.11-.02 1.81-1 2.49-2 .78-1.15 1.11-2.26 1.13-2.32-.02-.01-2.17-.83-2.19-3.29zM15.1 6.2c.57-.69.95-1.65.85-2.6-.82.03-1.81.54-2.4 1.23-.53.61-.99 1.58-.86 2.51.91.07 1.84-.46 2.41-1.14z"/></svg>
@@ -399,7 +414,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
     <div class="reveal in demo" id="demo" style="transition-delay:.12s">
       <div class="tscreen">
       <div class="demo-top">
-        <span class="demo-src"><span class="badge">LIVE</span> <span id="demoSrc">Diario Global</span><span class="demo-cat"> · World</span></span>
+        <span class="demo-src"><span class="badge">TRY A SAMPLE</span> <span id="demoSrc">Diario Global</span><span class="demo-cat"> · World</span></span>
         <span class="demo-hint" id="demoHint">Tap a word ↓</span>
       </div>
       <div class="dlangs" role="group" aria-label="Choose a language to preview">
@@ -438,8 +453,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
         <button type="button" class="sc-save" id="scSave">Save Word</button>
       </div>
       <div class="demo-foot">
-        <div class="counter"><span class="tgt">🎯</span><span class="n" id="cnt">0</span><span id="cntLbl">words saved</span></div>
+        <div class="counter" role="status" aria-atomic="true"><span class="tgt" aria-hidden="true">🎯</span><span class="n" id="cnt">0</span><span id="cntLbl">words saved</span></div>
         <span class="demo-note" id="demoNote">…while you read</span>
+      </div>
+      <div class="demo-cta" id="demoCta" hidden>
+        <p>Keep learning with today’s news</p>
+        <div class="demo-stores">
+          <a data-store="app_store" href="https://apps.apple.com/us/app/newslearner-learn-languages/id6757966210" target="_blank" rel="noopener">App Store</a>
+          <a data-store="google_play" href="https://play.google.com/store/apps/details?id=com.learn.languages.newslearner&amp;referrer=utm_source%3Dnewslearner.com%26utm_medium%3Dwebsite%26utm_campaign%3Dhomepage_demo" target="_blank" rel="noopener">Google Play</a>
+        </div>
       </div>
       </div>
     </div>
@@ -520,13 +542,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
   <div class="wrap">
     <div class="reveal">
       <span class="eyebrow">Privacy by design</span>
-      <h2>Yours, and only yours.</h2>
-      <p class="lede" style="margin-top:20px">Learning is personal. Your words, your progress, your reading — none of it leaves your phone.</p>
+      <h2>Your learning stays on your device.</h2>
+      <p class="lede" style="margin-top:20px">Saved words, reading history, and review progress are stored on your device. Translation and article simplification process the relevant text online. <a href="/privacy.html" style="text-decoration:underline">Read the privacy policy</a>.</p>
     </div>
     <div class="priv-list reveal" style="transition-delay:.1s">
       <div class="priv-item"><span class="tick">✓</span><div><b>No login required</b><span>Open the app and start reading. No email, no password, no sign-up wall.</span></div></div>
       <div class="priv-item"><span class="tick">✓</span><div><b>On-device by default</b><span>Saved words, streaks and stats live locally — not on a server with your name on it.</span></div></div>
-      <div class="priv-item"><span class="tick">✓</span><div><b>No reading history collected</b><span>What you read is your business. We don't track it, sell it, or profile you.</span></div></div>
+      <div class="priv-item"><span class="tick">✓</span><div><b>Reading history stays local</b><span>Your reading history is not sent to our servers.</span></div></div>
       <div class="priv-item"><span class="tick">✓</span><div><b>Review offline</b><span>Your saved words and review games work without a connection — on the subway, on a plane, anywhere.</span></div></div>
     </div>
   </div>
@@ -700,6 +722,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
   var hint=document.getElementById('demoHint'), note=document.getElementById('demoNote');
   var demo=document.getElementById('demo'), srcEl=document.getElementById('demoSrc');
   var card=document.getElementById('saveCard'), lvNote=document.getElementById('lvNote');
+  var demoCta=document.getElementById('demoCta');
   var cur='es', lvl='B1', saved={}, count=0, pend=null;
 
   function esc(s){var d=document.createElement('span');d.textContent=s;return d.innerHTML;}
@@ -738,7 +761,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
     card.hidden=false;
     document.getElementById('scSave').focus();
   }
-  function closeCard(){ card.hidden=true; pend=null; }
+  function wordButton(w){
+    return Array.prototype.find.call(art.querySelectorAll('.w'),function(el){return el.dataset.w===w;});
+  }
+  function closeCard(restoreFocus){
+    var trigger=restoreFocus && wordButton(pend);
+    card.hidden=true;
+    pend=null;
+    if(trigger) trigger.focus({preventScroll:true});
+  }
   function pop(el){
     if(reduce||!el) return;
     var r=el.getBoundingClientRect(), dr=demo.getBoundingClientRect();
@@ -754,19 +785,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
     var t=e.target; if(!t.classList||!t.classList.contains('w')) return;
     if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openCard(t.dataset.w); }
   });
-  document.getElementById('scClose').addEventListener('click',closeCard);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!card.hidden) closeCard(); });
+  document.getElementById('scClose').addEventListener('click',function(){ closeCard(true); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&!card.hidden){ e.preventDefault(); closeCard(true); }
+  });
   document.getElementById('scSave').addEventListener('click',function(){
     if(!pend) return;
     var key=cur+':'+pend;
     if(!saved[key]){ saved[key]=1; count++; cnt.textContent=count;
+      if(count===1) demoCta.hidden=false;
       var lbl=document.getElementById('cntLbl');
       if(lbl) lbl.textContent = count===1 ? 'word saved' : 'words saved'; }
-    var el=art.querySelector('.w[data-w="'+pend+'"]');
+    var el=wordButton(pend);
     if(el){ el.classList.add('saved'); el.classList.remove('cue'); pop(el); }
-    closeCard();
-    if(count===1){ hint.textContent='Nice — keep going'; note.textContent='saved with its sentence'; }
-    if(count>=3){ hint.textContent='That’s the whole idea →'; note.textContent='yours to review later'; }
+    closeCard(true);
+    if(count===1){ hint.textContent='Word saved'; note.textContent='saved with its sentence'; }
+    if(count>=3){ hint.textContent='Keep exploring'; note.textContent='yours to review later'; }
+  });
+  function trackDemoStore(e){
+    /* Keep demo clicks distinct from hero/footer and do not include words or identifiers. */
+    (window.dataLayer=window.dataLayer || []).push({
+      event:'demo_store_click',
+      store:e.currentTarget.dataset.store,
+      placement:'homepage_demo'
+    });
+  }
+  demoCta.querySelectorAll('[data-store]').forEach(function(link){
+    link.addEventListener('click',trackDemoStore);
+    link.addEventListener('auxclick',function(e){ if(e.button===1) trackDemoStore(e); });
   });
   document.querySelectorAll('.lchip').forEach(function(b){
     b.addEventListener('click',function(){
@@ -786,6 +832,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
      dil veya seviye değişince kart oynamaz, her ekran genişliğinde doğru hesaplanır */
   function fitHeight(){
     var eskiCur=cur, eskiLvl=lvl, mx=0;
+    var active=document.activeElement;
+    var focusedWord=art.contains(active) && active.dataset.w;
     art.style.minHeight='0px';
     for(var d in D){ for(var l in D[d].L){
       cur=d; lvl=l; render();
@@ -793,6 +841,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-con
     }}
     cur=eskiCur; lvl=eskiLvl; render();
     art.style.minHeight=Math.ceil(mx)+'px';
+    var trigger=focusedWord && wordButton(focusedWord);
+    if(trigger) trigger.focus({preventScroll:true});
   }
   fitHeight();
   var fitT; addEventListener('resize',function(){ clearTimeout(fitT); fitT=setTimeout(fitHeight,180); });
